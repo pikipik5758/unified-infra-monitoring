@@ -1,0 +1,4 @@
+# Local environment variables and credentials
+compose/.env
+.env
+*.bak
