@@ -54,6 +54,26 @@ services:
     pid: host
     volumes:
       - "/:/host:ro,rslave"
+  cadvisor:
+    image: ghcr.io/google/cadvisor:v0.61.1
+    container_name: uims-cadvisor
+    restart: unless-stopped
+    privileged: true
+    command:
+      - "--docker_only=true"
+      - "--housekeeping_interval=30s"
+    devices:
+      - "/dev/kmsg:/dev/kmsg"
+    volumes:
+      - "/:/rootfs:ro"
+      - "/var/run:/var/run:ro"
+      - "/sys:/sys:ro"
+      - "/dev/disk/:/dev/disk:ro"
+      - "/home/piki/docker/docker-data:/home/piki/docker/docker-data:ro"
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      - monitoring
 volumes:
   prometheus_data:
   grafana_data:
