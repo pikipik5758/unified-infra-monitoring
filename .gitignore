@@ -2,3 +2,4 @@
 compose/.env
 .env
 *.bak
+alertmanager/secrets/

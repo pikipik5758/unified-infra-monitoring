@@ -1,0 +1,29 @@
+groups:
+  - name: uims-availability
+    rules:
+      - alert: ProbeFailed
+        expr: probe_success == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Layanan {{ $labels.instance }} tidak merespons"
+          description: "Pengujian {{ $labels.job }} ke {{ $labels.instance }} gagal lebih dari 2 menit."
+
+      - alert: TargetDown
+        expr: up == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Target {{ $labels.instance }} tidak bisa diambil datanya"
+          description: "Prometheus gagal mengambil data dari job {{ $labels.job }} lebih dari 2 menit."
+
+      - alert: DiskAlmostFull
+        expr: (1 - node_filesystem_avail_bytes{mountpoint="/",fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{mountpoint="/",fstype!~"tmpfs|overlay"}) * 100 > 90
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Disk / hampir penuh di {{ $labels.instance }}"
+          description: 'Pemakaian disk root sudah {{ $value | printf "%.1f" }}%.'
