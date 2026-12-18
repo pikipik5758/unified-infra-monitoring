@@ -74,6 +74,18 @@ services:
       - "127.0.0.1:8080:8080"
     networks:
       - monitoring
+  blackbox:
+    image: prom/blackbox-exporter:v0.28.0
+    container_name: uims-blackbox
+    restart: unless-stopped
+    command:
+      - "--config.file=/config/blackbox.yml"
+    volumes:
+      - "../exporters/blackbox/blackbox.yml:/config/blackbox.yml:ro"
+    ports:
+      - "127.0.0.1:9115:9115"
+    networks:
+      - monitoring
 volumes:
   prometheus_data:
   grafana_data:
