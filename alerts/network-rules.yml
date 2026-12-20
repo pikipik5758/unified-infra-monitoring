@@ -1,0 +1,20 @@
+groups:
+  - name: uims-network
+    rules:
+      - alert: InterfaceDown
+        expr: ifOperStatus{job="snmp-router", ifName=~"ether[1-4]"} != 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Interface {{ $labels.ifName }} mati di {{ $labels.instance }}"
+          description: "Status interface {{ $labels.ifName }} bukan UP lebih dari 1 menit."
+
+      - alert: InterfaceErrors
+        expr: (rate(ifInErrors{job="snmp-router", ifName=~"ether[1-4]"}[5m]) + rate(ifOutErrors{job="snmp-router", ifName=~"ether[1-4]"}[5m])) > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Interface {{ $labels.ifName }} mengalami error"
+          description: "Ada error paket pada {{ $labels.ifName }} lebih dari 5 menit."
