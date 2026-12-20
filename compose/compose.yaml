@@ -102,6 +102,17 @@ services:
       - "127.0.0.1:9093:9093"
     networks:
       - monitoring
+  snmp-exporter:
+    image: prom/snmp-exporter:v0.30.1
+    container_name: uims-snmp-exporter
+    restart: unless-stopped
+    command:
+      - "--config.file=/etc/snmp_exporter/snmp.yml"
+      - "--config.file=/etc/snmp_exporter/uims-auths.yml"
+      - "--web.listen-address=172.17.0.1:9116"
+    network_mode: host
+    volumes:
+      - "../exporters/snmp/secrets/auths.yml:/etc/snmp_exporter/uims-auths.yml:ro"
 
 volumes:
   prometheus_data:

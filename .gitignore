@@ -3,3 +3,4 @@ compose/.env
 .env
 *.bak
 alertmanager/secrets/
+exporters/snmp/secrets/
