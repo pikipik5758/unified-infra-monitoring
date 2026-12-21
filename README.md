@@ -231,3 +231,11 @@ These drills prove the whole chain works from the failing component to the phone
 - CPU and memory of the router through a custom SNMP module
 - A dead man's switch alert to an external heartbeat service
 - Log collection
+
+## Contributing
+
+Contributions are welcome. Open an issue to discuss an idea or send a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
